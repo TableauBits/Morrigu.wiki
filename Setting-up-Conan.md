@@ -4,6 +4,8 @@
 ## TL;DR
 If you're only here for the set-up commands, you'll find them here. However, it's always a good idea to understand these commands, so I encourage you to actually check out the rest of this page. Before proceeding, note that the following commands should only have to be run once per Conan install.
 
+This assumes Conan is installed and in your path.
+
 ### MSVC:
 ```cmd
 conan remote add bincrafters https://api.bintray.com/conan/bincrafters/public-conan
