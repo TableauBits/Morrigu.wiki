@@ -2,7 +2,7 @@
 [Conan](https://conan.io/) is an open source C++ packet manager, similar to [node's npm](https://www.npmjs.com/) or [rust's crates](https://crates.io/).
 
 ## TL;DR
-If you're only here for the set-up commands, you'll find them here. However, it's always a good idea to understand these commands, so I encourage you to actually check out the rest of this page.
+If you're only here for the set-up commands, you'll find them here. However, it's always a good idea to understand these commands, so I encourage you to actually check out the rest of this page. Before proceeding, note that the following commands should only have to be run once per Conan install.
 
 ### MSVC:
 ```cmd
