@@ -31,7 +31,7 @@ conan profile update settings.compiler.libcxx=libstdc++11 default
 ```
 
 ### Adding remotes
-Conan comes with one remote out of the box, which is the official (Conan-center)[https://conan.io/center/] remote. A remote is very similar to a git repository, where binaries and recipes are stored. Without going in too much details, recipes can help you recreate binaries if they don't correspond exactly to your environment (OS, compiler, compiler version, etc...). However, a lot of libraries are getting uploaded on another popular remote: the [Bincrafter's remote](https://docs.conan.io/en/latest/uploading_packages/remotes.html#bincrafters). To add this remote and to tell Conan to look in this remote for missing dependencies, you can run:
+Conan comes with one remote out of the box, which is the official [Conan-center](https://conan.io/center/) remote. A remote is very similar to a git repository, where binaries and recipes are stored. Without going in too much details, recipes can help you recreate binaries if they don't correspond exactly to your environment (OS, compiler, compiler version, etc...). However, a lot of libraries are getting uploaded on another popular remote: the [Bincrafter's remote](https://docs.conan.io/en/latest/uploading_packages/remotes.html#bincrafters). To add this remote and to tell Conan to look in this remote for missing dependencies, you can run:
 ```bash
 conan remote add bincrafters https://api.bintray.com/conan/bincrafters/public-conan
 ```
