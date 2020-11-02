@@ -27,7 +27,7 @@ This step is optional with MSVC, but if you plan on using Conan for something el
 ```bash
 conan profile new default --detect
 ```
-This should set a few variables automatically, like what compiler you are using, and what version it is. Conan profiles are extremely simple and portable, so you can edit one anytime with any text editor. The folder where they are stored should be at `~/.conan/profiles`. At the moment, only one parameter in this file is interesting. If you are using Clang or GCC, you will find a variable named `compiler.libcxx`. This variable tells Conan which C++ ABI to link against. It turns out that GCC changed ABI for C++11, and you should tell Conan that you want to link against the new one. To do this, simply:
+This should set a few variables automatically, like what compiler you are using, and what version it is. Conan profiles are extremely simple and portable, so you can edit one anytime with any text editor. The folder where they are stored should be at `~/.conan/profiles`. At the moment, only one parameter in this file is interesting. If you are using Clang or GCC, you will find a variable named `compiler.libcxx`. This variable tells Conan which C++ ABI to link against. It turns out that GCC changed ABI for C++11, and you should tell Conan that you want to link against the new one. To do this, simply execute:
 ```bash
 conan profile update settings.compiler.libcxx=libstdc++11 default
 ```
@@ -38,7 +38,7 @@ Conan comes with one remote out of the box, which is the official [Conan-center]
 conan remote add bincrafters https://api.bintray.com/conan/bincrafters/public-conan
 ```
 
-This will cover almost all dependencies of this project. However, while ImGui itself has a bincrafter recipe, it's docking branch doesn't. That meant I had to create my own recipe and upload it to a personal remote, hence the need to add it alongside:
+This will cover almost all dependencies of this project. However, while ImGui itself has a bincrafters recipe, its docking branch doesn't. That meant I had to create my own recipe and upload it to a personal remote, hence the need to add it alongside:
 ```bash
 conan remote add ImGui-Docking https://api.bintray.com/conan/ithyx/imgui
 ```
