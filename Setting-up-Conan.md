@@ -9,7 +9,7 @@ This assumes Conan is installed and in your path.
 ### MSVC:
 ```cmd
 conan remote add bincrafters https://api.bintray.com/conan/bincrafters/public-conan
-conan remote add ImGui-Docking https://api.bintray.com/conan/ithyx/imgui
+conan remote add Morrigu-Deps https://api.bintray.com/conan/ithyx/imgui
 ```
 
 ### GCC/Clang
@@ -17,7 +17,7 @@ conan remote add ImGui-Docking https://api.bintray.com/conan/ithyx/imgui
 conan profile new default --detect
 conan profile update settings.compiler.libcxx=libstdc++11 default
 conan remote add bincrafters https://api.bintray.com/conan/bincrafters/public-conan
-conan remote add ImGui-Docking https://api.bintray.com/conan/ithyx/imgui
+conan remote add Morrigu-Deps https://api.bintray.com/conan/ithyx/imgui
 ```
 
 ## Step by step
@@ -40,11 +40,11 @@ conan remote add bincrafters https://api.bintray.com/conan/bincrafters/public-co
 
 This will cover almost all dependencies of this project. However, while ImGui itself has a bincrafters recipe, its docking branch doesn't. That meant I had to create my own recipe and upload it to a personal remote, hence the need to add it alongside:
 ```bash
-conan remote add ImGui-Docking https://api.bintray.com/conan/ithyx/imgui
+conan remote add Morrigu-Deps https://api.bintray.com/conan/ithyx/imgui
 ```
 I can't promise I won't add anything else on this remote, but it's very unlikely. If you want to make sure this remote is queried last for recipes, you can update the remote order at anytime like this:
 ```bash
-conan remote update ImGui-Docking https://api.bintray.com/conan/ithyx/imgui --insert 999
+conan remote update Morrigu-Deps https://api.bintray.com/conan/ithyx/imgui --insert 999
 ```
 
 ## Why Conan
