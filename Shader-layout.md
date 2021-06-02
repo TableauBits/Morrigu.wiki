@@ -1,0 +1,21 @@
+There are only 4 sets available in MRG shaders. Only 3 of these sets are currently used and 2 are user editable.
+
+* Set 0 is defined by the engine for per-frame data and has to be as follows:
+```glsl
+layout(set = 0, binding = 0) uniform CameraData {
+    mat4 viewMatrix;
+    mat4 projectionMatrix;
+    mat4 viewProjectionMatrix;
+} u_CameraData;
+
+```
+(variable and struct names can change).
+* Set 1 is currently unused and reserved for the future (probably per-pass data).
+* Set 2 is completely up to user, and contains per-material data. Use the Material API (`Material::uploadUniform`, `Material::BindTexture`, ...) to use these slots.
+* Set 3 is used for per-object data, and can be customized as well, but is has to have the following definition in slot 0:
+```glsl
+layout(set = 3, location = 0) uniform ModelData {
+    mat4 modelMatrix;
+} u_modelData;
+```
+The rest of the slots for this set can be user defined, and should be used with the RenderObject API (`RenderObject::uploadUniform`, `RenderObject::BindTexture`, ...)
