@@ -16,6 +16,6 @@ layout(set = 0, binding = 0) uniform CameraData {
 ```glsl
 layout(set = 3, location = 0) uniform ModelData {
     mat4 modelMatrix;
-} u_modelData;
+} u_ModelData;
 ```
 The rest of the slots for this set can be user defined, and should be used with the RenderObject API (`RenderObject::uploadUniform`, `RenderObject::BindTexture`, ...)
