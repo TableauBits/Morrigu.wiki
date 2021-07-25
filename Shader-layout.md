@@ -1,13 +1,10 @@
 There are only 4 sets available in MRG shaders. Only 3 of these sets are currently used and 2 are user editable.
 
-* Set 0 is defined by the engine for per-frame data and has to be as follows:
+* Set 0 is defined by the engine for per-frame data and only contains Time data for now. It can be omitted if unused, and looks like this:
 ```glsl
-layout(set = 0, binding = 0) uniform CameraData {
-    mat4 viewMatrix;
-    mat4 projectionMatrix;
-    mat4 viewProjectionMatrix;
-} u_CameraData;
-
+layout(set = 0, binding = 1) uniform TimeData {
+    vec4 timeScales;
+} u_TimeData;
 ```
 (variable and struct names can change).
 * Set 1 is currently unused and reserved for the future (probably per-pass data).
@@ -19,3 +16,12 @@ layout(set = 3, location = 0) uniform ModelData {
 } u_ModelData;
 ```
 The rest of the slots for this set can be user defined, and should be used with the RenderObject API (`RenderObject::uploadUniform`, `RenderObject::BindTexture`, ...)
+
+The push constants are reserved for camera data, like so:
+```glsl
+layout(push_constant) uniform CameraData {
+    mat4 viewMatrix;
+    mat4 projectionMatrix;
+    mat4 viewProjectionMatrix;
+} pc_CameraData;
+```
