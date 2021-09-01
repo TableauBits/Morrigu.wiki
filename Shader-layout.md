@@ -2,7 +2,7 @@ There are only 4 sets available in MRG shaders. Only 3 of these sets are current
 
 * Set 0 is defined by the engine for per-frame data and only contains Time data for now. It can be omitted if unused, and looks like this:
 ```glsl
-layout(set = 0, binding = 1) uniform TimeData {
+layout(set = 0, binding = 0) uniform TimeData {
     vec4 timeScales;
 } u_TimeData;
 ```
