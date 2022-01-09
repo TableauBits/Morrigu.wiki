@@ -12,7 +12,7 @@ layout(set = 0, binding = 0) uniform TimeData {
 layout(set = 1, binding = 0) uniform SceneLight {
     DirectionalLight directional;
     PointLight pointLights[MC_POINT_LIGHT_COUNT];
-    float pointLightCount;
+    uint pointLightCount;
 } u_SceneLight;
 ```
 (The `DirectionalLight` and `PointLight` structs are defined in `../definitions.glsl`).
