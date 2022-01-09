@@ -7,7 +7,15 @@ layout(set = 0, binding = 0) uniform TimeData {
 } u_TimeData;
 ```
 (variable and struct names can change).
-* Set 1 is currently unused and reserved for the future (probably per-pass data).
+* Set 1 is used for per-scene data, and contains the following information as of now:
+```glsl
+layout(set = 1, binding = 0) uniform SceneLight {
+    DirectionalLight directional;
+    PointLight pointLights[MC_POINT_LIGHT_COUNT];
+    float pointLightCount;
+} u_SceneLight;
+```
+(The `DirectionalLight` and `PointLight` structs are defined in `../definitions.glsl`).
 * Set 2 is completely up to user, and contains per-material data. Use the Material API (`Material::uploadUniform`, `Material::BindTexture`, ...) to use these slots.
 * Set 3 is used for per-object data, and can be customized as well, but is has to have the following definition in slot 0:
 ```glsl
@@ -20,8 +28,7 @@ The rest of the slots for this set can be user defined, and should be used with 
 The push constants are reserved for camera data, like so:
 ```glsl
 layout(push_constant) uniform CameraData {
-    mat4 viewMatrix;
-    mat4 projectionMatrix;
     mat4 viewProjectionMatrix;
+    vec4 worldPos;
 } pc_CameraData;
 ```
