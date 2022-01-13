@@ -9,11 +9,11 @@ layout(set = 0, binding = 0) uniform TimeData {
 (variable and struct names can change).
 * Set 1 is used for per-scene data, and contains the following information as of now:
 ```glsl
-layout(set = 1, binding = 0) uniform SceneLight {
+layout(set = 1, binding = 0) uniform SceneLights {
     DirectionalLight directional;
     PointLight pointLights[MC_POINT_LIGHT_COUNT];
     uint pointLightCount;
-} u_SceneLight;
+} u_SceneLights;
 ```
 (The `DirectionalLight` and `PointLight` structs are defined in `../definitions.glsl`).
 * Set 2 is completely up to user, and contains per-material data. Use the Material API (`Material::uploadUniform`, `Material::BindTexture`, ...) to use these slots.
